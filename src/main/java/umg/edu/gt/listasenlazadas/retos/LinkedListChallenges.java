@@ -13,9 +13,18 @@ public final class LinkedListChallenges {
     private LinkedListChallenges() {
     }
 
+    //public static void run() {
+    //    System.out.println("=== RETOS DE IMPLEMENTACION ===");
+    //    challenge1CountOccurrences();
+    //    System.out.println();
+    //}
+    
+    //Aca agregamos un nuevo metodo run
+    
     public static void run() {
         System.out.println("=== RETOS DE IMPLEMENTACION ===");
         challenge1CountOccurrences();
+        challenge3ReverseInPlace();
         System.out.println();
     }
 
@@ -42,5 +51,22 @@ public final class LinkedListChallenges {
         
         System.out.println();
     }
+    
+    private static void challenge3ReverseInPlace() {
+        SinglyLinkedList<Integer> numeros = new SinglyLinkedList<>();
+        numeros.addLast(2);
+        numeros.addLast(4);
+        numeros.addLast(5);
+        numeros.addLast(6);
+
+        System.out.println("Reto 3 - Invertir lista en su lugar");
+        System.out.println("Antes:    " + numeros);
+        numeros.reverseInPlace();
+        System.out.println("Despues:  " + numeros);
+        System.out.println("Lo Esperado: [6, 5, 4, 2]");
+        System.out.println();
+    }
+    
+    
 
 }

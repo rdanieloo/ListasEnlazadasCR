@@ -172,8 +172,6 @@ public class SinglyLinkedList<T> {
     
     
     
-    
-    
     /**
      * RETO 3 (intermedio/avanzado):
      * Invierte la lista en el mismo objeto (in-place).
@@ -196,10 +194,39 @@ public class SinglyLinkedList<T> {
      * - Lista con un elemento.
      * - Lista con varios elementos.
      */
+    //public void reverseInPlace() {
+    //    throw new UnsupportedOperationException(
+    //            "TODO RETO: Implementar reverseInPlace() en SinglyLinkedList.");
+    //}
+    
     public void reverseInPlace() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar reverseInPlace() en SinglyLinkedList.");
+        // Si la lista está vacIa o tiene solo 1 nodo, no hay nada que invertir
+        if (head == null || head.getNext() == null) {
+            return;
+        }
+
+        // Aca necesito 3 variables para ir invirtiendo los enlaces uno por uno
+        SimpleNode<T> anterior = null;
+        SimpleNode<T> actual = head;
+        SimpleNode<T> siguiente = null;
+
+        SimpleNode<T> nuevoTail = head;
+
+        while (actual != null) {
+            siguiente = actual.getNext();
+            actual.setNext(anterior);
+            anterior = actual;
+            actual = siguiente;
+        }
+        head = anterior;
+        tail = nuevoTail;
+        // El nuevo tail no debe apuntar a nadie
+        tail.setNext(null);
     }
+    
+    
+    
+    
 
     /**
      * RETO 4 (avanzado):
