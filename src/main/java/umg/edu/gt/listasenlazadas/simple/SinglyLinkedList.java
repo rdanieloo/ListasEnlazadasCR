@@ -1,3 +1,8 @@
+//TareaListaenlazadaSimpleProgra3
+//CarlosRam0s
+//09052314141
+
+
 package umg.edu.gt.listasenlazadas.simple;
 
 /**
@@ -136,11 +141,39 @@ public class SinglyLinkedList<T> {
      *
      * @return cantidad de nodos eliminados
      */
-    public int clean() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar clean() en SinglyLinkedList.");
-    }
+    
+    //public int clean() {
+    //  throw new UnsupportedOperationException(
+    //            "TODO RETO: Implementar clean() en SinglyLinkedList.");
+    //}
 
+    public int clean() {
+        // Guardo cuantos nodos tiene la lista antes de limpiar
+        int nodosEliminados = size;
+
+        SimpleNode<T> actual = head;
+        while (actual != null) {
+            // Guardo el siguiente nodo antes de perder la referencia
+            SimpleNode<T> siguiente = actual.getNext();
+
+            actual.setNext(null);
+            // Avanzo al siguiente
+            actual = siguiente;
+        }
+
+        // Aca Dejo la lista completamente vacía
+        head = null;
+        tail = null;
+        size = 0;
+
+        return nodosEliminados;
+    }
+    
+    
+    
+    
+    
+    
     /**
      * RETO 3 (intermedio/avanzado):
      * Invierte la lista en el mismo objeto (in-place).
