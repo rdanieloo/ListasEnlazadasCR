@@ -247,9 +247,47 @@ public class SinglyLinkedList<T> {
      *
      * @return cantidad de nodos eliminados por duplicados
      */
+    
+    //public int removeDuplicates() {
+    //    throw new UnsupportedOperationException(
+    //            "TODO RETO: Implementar removeDuplicates() en SinglyLinkedList.");
+    //}
+    
     public int removeDuplicates() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar removeDuplicates() en SinglyLinkedList.");
+        if (head == null || head.getNext() == null) {
+            return 0;
+        }
+
+        int duplicadosEliminados = 0;
+
+        SimpleNode<T> externo = head;
+
+        while (externo != null) {
+            SimpleNode<T> interno = externo;
+
+            while (interno.getNext() != null) {
+                if (isSameValue(externo.getValue(), interno.getNext().getValue())) {
+                    SimpleNode<T> duplicado = interno.getNext();
+                    interno.setNext(duplicado.getNext());
+                    duplicado.setNext(null);
+
+                    if (duplicado == tail) {
+                        tail = interno;
+                    }
+
+                    size--;
+                    duplicadosEliminados++;
+                } else {
+                    // Solo avanzo si no elimine nada
+                    // Si elimine, el siguiente ya cambio solo
+                    interno = interno.getNext();
+                }
+            }
+
+            externo = externo.getNext();
+        }
+
+        return duplicadosEliminados;
     }
 
     @Override

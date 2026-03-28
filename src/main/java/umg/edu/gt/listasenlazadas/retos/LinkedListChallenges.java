@@ -21,12 +21,24 @@ public final class LinkedListChallenges {
     
     //Aca agregamos un nuevo metodo run
     
+    //public static void run() {
+    //   System.out.println("=== RETOS DE IMPLEMENTACION ===");
+    //    challenge1CountOccurrences();
+    //    challenge3ReverseInPlace();
+    //    System.out.println();
+    //}
+    
+    
+    //Aca remplace el metodo run por uno nuevo para el reto 4 y que funcionen todos
+    
     public static void run() {
         System.out.println("=== RETOS DE IMPLEMENTACION ===");
         challenge1CountOccurrences();
         challenge3ReverseInPlace();
+        challenge4RemoveDuplicates();
         System.out.println();
     }
+    
 
     private static void challenge1CountOccurrences() {
         SinglyLinkedList<String> eventos = new SinglyLinkedList<>();
@@ -64,6 +76,25 @@ public final class LinkedListChallenges {
         numeros.reverseInPlace();
         System.out.println("Despues:  " + numeros);
         System.out.println("Lo Esperado: [6, 5, 4, 2]");
+        System.out.println();
+    }
+    
+    
+    private static void challenge4RemoveDuplicates() {
+        SinglyLinkedList<String> letras = new SinglyLinkedList<>();
+        letras.addLast("A");
+        letras.addLast("B");
+        letras.addLast("A");
+        letras.addLast("C");
+        letras.addLast("B");
+        letras.addLast("D");
+
+        System.out.println("Reto 4 -Eliminar duplicados");
+        System.out.println("Antes:      " + letras);
+        int eliminados = letras.removeDuplicates();
+        System.out.println("Despues:    " + letras);
+        System.out.println("Eliminados: " + eliminados);
+        System.out.println("Lo Esperado:   [A, B, C, D], eliminados: 2");
         System.out.println();
     }
     
